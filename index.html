@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priyanga Jayasinghe — Drafting & Design Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-dark: #085041;
+    --sand: #f5f2eb;
+    --charcoal: #2C2C2A;
+    --muted: #5F5E5A;
+    --white: #ffffff;
+    --accent: #0F6E56;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(245,242,235,0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(29,158,117,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; color: var(--teal-dark);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    background: var(--teal-dark);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(29,158,117,0.25);
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute; bottom: 60px; left: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-tag {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--teal-light);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 900; line-height: 1.05;
+    color: #ffffff; margin-bottom: 1.5rem;
+  }
+  .hero-name span { color: #5DCAA5; }
+  .hero-desc {
+    font-size: 1rem; line-height: 1.75; color: rgba(255,255,255,0.72);
+    max-width: 380px; margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.85rem 1.8rem;
+    background: var(--teal); color: white;
+    border-radius: 50px; font-size: 0.85rem; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: #1D9E75; transform: translateY(-2px); }
+
+  .hero-right {
+    background: var(--white);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem;
+    gap: 2rem;
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  .stat-card {
+    background: var(--sand); border-radius: 16px;
+    padding: 1.5rem; position: relative;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 700; color: var(--teal-dark);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.8rem; font-weight: 400; color: var(--muted);
+    margin-top: 0.4rem; line-height: 1.4;
+  }
+  .skills-row {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+  }
+  .skill-pill {
+    padding: 0.45rem 1rem;
+    background: var(--teal-light);
+    color: var(--teal-dark); border-radius: 50px;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.02em;
+  }
+  .hero-right-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--charcoal); margin-bottom: 0.8rem;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--charcoal); margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+  }
+  .about-text p {
+    font-size: 1rem; line-height: 1.85; color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .about-highlights { display: flex; flex-direction: column; gap: 1rem; }
+  .highlight-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    background: var(--sand); border-radius: 12px; padding: 1.2rem 1.4rem;
+  }
+  .highlight-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--teal); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0; margin-top: 2px;
+  }
+  .highlight-title { font-weight: 500; font-size: 0.92rem; color: var(--charcoal); }
+  .highlight-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--sand); }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--white); border-radius: 20px;
+    overflow: hidden; transition: transform 0.25s;
+  }
+  .project-card:hover { transform: translateY(-6px); }
+  .project-card.featured {
+    grid-column: span 2;
+  }
+  .project-img {
+    width: 100%; height: 220px; object-fit: cover;
+    background: var(--teal-light);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .project-card.featured .project-img { height: 280px; }
+  .project-img svg { width: 100%; height: 100%; }
+  .project-body { padding: 1.5rem; }
+  .project-tag {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 0.5rem;
+  }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700; color: var(--charcoal);
+    margin-bottom: 0.5rem; line-height: 1.3;
+  }
+  .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── SKILLS ── */
+  #skills {
+    background: var(--teal-dark);
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem;
+    align-items: start;
+  }
+  #skills .section-title { color: white; }
+  #skills .section-label { color: #5DCAA5; }
+  .skills-desc { font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,0.65); }
+  .skills-list { display: flex; flex-direction: column; gap: 1.2rem; }
+  .skill-bar-item {}
+  .skill-bar-header {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem; font-weight: 500; color: white;
+    margin-bottom: 0.5rem;
+  }
+  .skill-bar-track {
+    height: 6px; background: rgba(255,255,255,0.12);
+    border-radius: 99px; overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%; background: #5DCAA5; border-radius: 99px;
+    transform: scaleX(0); transform-origin: left;
+    animation: barGrow 1s ease forwards;
+    animation-play-state: paused;
+  }
+  .skill-bar-fill.animate { animation-play-state: running; }
+  @keyframes barGrow { to { transform: scaleX(1); } }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--white); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: start;
+  }
+  .contact-intro p {
+    font-size: 1rem; line-height: 1.8; color: var(--muted); margin-bottom: 2rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--sand); border-radius: 12px;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .contact-link:hover { background: var(--teal-light); }
+  .contact-link-icon {
+    width: 38px; height: 38px; border-radius: 8px;
+    background: var(--teal); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-link-label { font-size: 0.75rem; color: var(--muted); }
+  .contact-link-val { font-size: 0.9rem; font-weight: 500; color: var(--charcoal); }
+  .avail-card {
+    background: var(--teal-dark); color: white;
+    border-radius: 20px; padding: 2.5rem;
+  }
+  .avail-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;
+  }
+  .avail-desc {
+    font-size: 0.9rem; line-height: 1.75; color: rgba(255,255,255,0.7);
+    margin-bottom: 1.5rem;
+  }
+  .avail-areas { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .avail-pill {
+    padding: 0.4rem 0.9rem; border-radius: 50px;
+    background: rgba(93,202,165,0.2); color: #5DCAA5;
+    font-size: 0.78rem; font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 2rem;
+    font-size: 0.8rem; letter-spacing: 0.04em;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left, .hero-right { padding: 3rem 2rem; }
+    #about, #skills, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">PJ — Portfolio</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">Civil Engineering · Drafting & Design</div>
+    <h1 class="hero-name">Priyanga<br><span>Jayasinghe</span></h1>
+    <p class="hero-desc">Civil Engineering Technician with hands-on AutoCAD expertise, currently studying Sustainable Construction Technology in Finland. Passionate about precision, BIM, and sustainable design.</p>
+    <a href="#contact" class="hero-cta">Get in touch ↓</a>
+  </div>
+  <div class="hero-right">
+    <div>
+      <div class="hero-right-heading">At a glance</div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years drafting experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Major project types</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">BIM</div>
+          <div class="stat-label">Currently learning & developing</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">FI</div>
+          <div class="stat-label">Based in Finland</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="hero-right-heading">Core skills</div>
+      <div class="skills-row">
+        <span class="skill-pill">AutoCAD</span>
+        <span class="skill-pill">Floor Plans</span>
+        <span class="skill-pill">Elevations</span>
+        <span class="skill-pill">Electrical Diagrams</span>
+        <span class="skill-pill">3D Modeling</span>
+        <span class="skill-pill">BIM (Learning)</span>
+        <span class="skill-pill">Sustainable Construction</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text fade-up">
+    <div class="section-label">About me</div>
+    <h2 class="section-title">Turning technical<br>detail into<br>built reality</h2>
+    <p>I am a Civil Engineering Technician with strong hands-on experience in AutoCAD drafting — from residential construction drawings to industrial warehouse renovations and electrical layout plans.</p>
+    <p>Currently based in Finland and pursuing studies in Sustainable Construction Technology, I am actively expanding into BIM workflows and green building design, with the goal of bridging traditional drafting expertise with modern digital construction tools.</p>
+  </div>
+  <div class="about-highlights fade-up">
+    <div class="highlight-item">
+      <div class="highlight-icon">🏗️</div>
+      <div>
+        <div class="highlight-title">Residential Design</div>
+        <div class="highlight-sub">Floor plans, elevations, sections and wall layout drawings for multi-storey homes</div>
+      </div>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-icon">🏭</div>
+      <div>
+        <div class="highlight-title">Industrial & Commercial</div>
+        <div class="highlight-sub">Warehouse additions & renovations with foundation details and sectional elevations</div>
+      </div>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-icon">⚡</div>
+      <div>
+        <div class="highlight-title">Electrical Drafting</div>
+        <div class="highlight-sub">Single-line diagrams and full electrical layout plans with legends and distribution boards</div>
+      </div>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-icon">📐</div>
+      <div>
+        <div class="highlight-title">3D Visualization</div>
+        <div class="highlight-sub">AutoCAD 3D models for residential and commercial projects</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Selected work</div>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+
+    <!-- Featured -->
+    <div class="project-card featured fade-up">
+      <div class="project-img" style="background:#e8f5ef;">
+        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- House illustration -->
+          <rect width="600" height="280" fill="#e8f5ef"/>
+          <!-- Ground -->
+          <rect x="0" y="230" width="600" height="50" fill="#c0ddb0"/>
+          <!-- Main house body -->
+          <rect x="80" y="130" width="320" height="100" fill="#fff" stroke="#1D9E75" stroke-width="2"/>
+          <!-- Roof -->
+          <polygon points="60,130 240,50 420,130" fill="#085041"/>
+          <!-- Door -->
+          <rect x="210" y="175" width="60" height="55" rx="4" fill="#1D9E75"/>
+          <circle cx="262" cy="205" r="4" fill="#fff"/>
+          <!-- Windows ground floor -->
+          <rect x="100" y="155" width="80" height="55" rx="3" fill="#b3ddc9" stroke="#1D9E75" stroke-width="1.5"/>
+          <line x1="140" y1="155" x2="140" y2="210" stroke="#1D9E75" stroke-width="1"/>
+          <line x1="100" y1="183" x2="180" y2="183" stroke="#1D9E75" stroke-width="1"/>
+          <rect x="300" y="155" width="80" height="55" rx="3" fill="#b3ddc9" stroke="#1D9E75" stroke-width="1.5"/>
+          <line x1="340" y1="155" x2="340" y2="210" stroke="#1D9E75" stroke-width="1"/>
+          <line x1="300" y1="183" x2="380" y2="183" stroke="#1D9E75" stroke-width="1"/>
+          <!-- Balcony -->
+          <rect x="155" y="110" width="170" height="25" fill="#d1ecdf" stroke="#1D9E75" stroke-width="1.5"/>
+          <!-- Trees -->
+          <rect x="30" y="195" width="8" height="35" fill="#7a5230"/>
+          <ellipse cx="34" cy="185" rx="22" ry="28" fill="#3B6D11"/>
+          <rect x="460" y="205" width="8" height="25" fill="#7a5230"/>
+          <ellipse cx="464" cy="195" rx="18" ry="22" fill="#3B6D11"/>
+          <!-- Label -->
+          <text x="530" y="250" font-family="serif" font-size="11" fill="#5F5E5A" text-anchor="end">Residential · AutoCAD</text>
+        </svg>
+      </div>
+      <div class="project-body">
+        <div class="project-tag">Residential Construction</div>
+        <div class="project-title">Multi-Storey Residence — Full Construction Drawing Set</div>
+        <div class="project-desc">Complete construction drawing package including first floor, second floor and roof top floor layout plans, front and side elevations, site plan, and a full schedule of doors and windows. Drawn in AutoCAD to professional standards.</div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="project-card fade-up">
+      <div class="project-img" style="background:#f0f7e6;">
+        <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="220" fill="#f0f7e6"/>
+          <!-- Warehouse outline -->
+          <rect x="20" y="70" width="240" height="120" fill="#fff" stroke="#3B6D11" stroke-width="2"/>
+          <!-- Roof shape -->
+          <polygon points="10,70 140,20 270,70" fill="#27500A"/>
+          <!-- Grid lines (structural) -->
+          <line x1="80" y1="70" x2="80" y2="190" stroke="#c0dd97" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <line x1="140" y1="70" x2="140" y2="190" stroke="#c0dd97" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <line x1="200" y1="70" x2="200" y2="190" stroke="#c0dd97" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <line x1="20" y1="130" x2="260" y2="130" stroke="#c0dd97" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <!-- Columns -->
+          <rect x="76" y="68" width="8" height="124" fill="#3B6D11" opacity="0.5"/>
+          <rect x="136" y="68" width="8" height="124" fill="#3B6D11" opacity="0.5"/>
+          <rect x="196" y="68" width="8" height="124" fill="#3B6D11" opacity="0.5"/>
+          <!-- Label -->
+          <text x="140" y="210" font-family="serif" font-size="10" fill="#5F5E5A" text-anchor="middle">Industrial · WM Mendis &amp; Co.</text>
+        </svg>
+      </div>
+      <div class="project-body">
+        <div class="project-tag">Industrial Renovation</div>
+        <div class="project-title">Warehouse Additions — WM Mendis & Co. Ltd</div>
+        <div class="project-desc">Preliminary drawings for proposed additions and renovations at a 15,000 sq ft warehouse. Includes ground floor and mezzanine layout plans, sectional elevation, foundation details and column footing schedules.</div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="project-card fade-up">
+      <div class="project-img" style="background:#fff8e8;">
+        <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="220" fill="#fff8e8"/>
+          <!-- Electrical schematic style -->
+          <!-- Bus bar -->
+          <rect x="40" y="40" width="200" height="8" rx="4" fill="#BA7517"/>
+          <!-- Branches down -->
+          <line x1="70" y1="48" x2="70" y2="90" stroke="#BA7517" stroke-width="2"/>
+          <line x1="120" y1="48" x2="120" y2="90" stroke="#BA7517" stroke-width="2"/>
+          <line x1="170" y1="48" x2="170" y2="90" stroke="#BA7517" stroke-width="2"/>
+          <line x1="220" y1="48" x2="220" y2="90" stroke="#BA7517" stroke-width="2"/>
+          <!-- Circuit breakers (rectangles) -->
+          <rect x="60" y="88" width="20" height="12" rx="2" fill="#BA7517"/>
+          <rect x="110" y="88" width="20" height="12" rx="2" fill="#BA7517"/>
+          <rect x="160" y="88" width="20" height="12" rx="2" fill="#BA7517"/>
+          <rect x="210" y="88" width="20" height="12" rx="2" fill="#BA7517"/>
+          <!-- Loads -->
+          <line x1="70" y1="100" x2="70" y2="140" stroke="#854F0B" stroke-width="1.5"/>
+          <line x1="120" y1="100" x2="120" y2="140" stroke="#854F0B" stroke-width="1.5"/>
+          <line x1="170" y1="100" x2="170" y2="140" stroke="#854F0B" stroke-width="1.5"/>
+          <line x1="220" y1="100" x2="220" y2="140" stroke="#854F0B" stroke-width="1.5"/>
+          <!-- Load boxes -->
+          <rect x="50" y="138" width="40" height="24" rx="4" fill="#FAC775" stroke="#BA7517" stroke-width="1.5"/>
+          <rect x="100" y="138" width="40" height="24" rx="4" fill="#FAC775" stroke="#BA7517" stroke-width="1.5"/>
+          <rect x="150" y="138" width="40" height="24" rx="4" fill="#FAC775" stroke="#BA7517" stroke-width="1.5"/>
+          <rect x="200" y="138" width="40" height="24" rx="4" fill="#FAC775" stroke="#BA7517" stroke-width="1.5"/>
+          <text x="70" y="154" font-size="8" text-anchor="middle" fill="#633806" font-family="monospace">L1</text>
+          <text x="120" y="154" font-size="8" text-anchor="middle" fill="#633806" font-family="monospace">L2</text>
+          <text x="170" y="154" font-size="8" text-anchor="middle" fill="#633806" font-family="monospace">L3</text>
+          <text x="220" y="154" font-size="8" text-anchor="middle" fill="#633806" font-family="monospace">L4</text>
+          <text x="140" y="210" font-family="serif" font-size="10" fill="#5F5E5A" text-anchor="middle">Electrical · Single-Line Diagram</text>
+        </svg>
+      </div>
+      <div class="project-body">
+        <div class="project-tag">Electrical Design</div>
+        <div class="project-title">Electrical Layout — Bottle Wash Building</div>
+        <div class="project-desc">Single-line electrical diagram and full electrical layout plan for a commercial bottle-wash building. Includes lighting circuits, socket outlets, ceiling fans, distribution board, and a complete legend.</div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="project-card fade-up">
+      <div class="project-img" style="background:#eef0f5;">
+        <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="220" fill="#eef0f5"/>
+          <!-- 3D isometric house sketch effect -->
+          <!-- Ground plane -->
+          <polygon points="40,180 140,220 240,180 140,140" fill="#d3d1c7"/>
+          <!-- Left face -->
+          <polygon points="40,100 40,180 140,220 140,140" fill="#B4B2A9"/>
+          <!-- Right face -->
+          <polygon points="140,140 140,220 240,180 240,100" fill="#888780"/>
+          <!-- Roof left -->
+          <polygon points="40,100 90,60 190,60 140,100" fill="#5F5E5A"/>
+          <!-- Roof right -->
+          <polygon points="140,100 190,60 240,60 240,100" fill="#444441"/>
+          <!-- Windows on left face -->
+          <rect x="60" y="130" width="28" height="28" rx="2" fill="#b3ddc9" opacity="0.8"/>
+          <rect x="100" y="130" width="28" height="28" rx="2" fill="#b3ddc9" opacity="0.8"/>
+          <!-- Door on left -->
+          <rect x="70" y="165" width="22" height="35" rx="2" fill="#1D9E75" opacity="0.7"/>
+          <text x="140" y="210" font-family="serif" font-size="10" fill="#5F5E5A" text-anchor="middle">AutoCAD 3D Visualization</text>
+        </svg>
+      </div>
+      <div class="project-body">
+        <div class="project-tag">3D Modeling</div>
+        <div class="project-title">AutoCAD 3D — Residential & Commercial Renders</div>
+        <div class="project-desc">3D isometric models built in AutoCAD for both residential homes and a commercial petrol-station facility, demonstrating spatial visualization and presentation capabilities.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="fade-up">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">Skills &<br>tools</h2>
+    <p class="skills-desc">A blend of classical technical drafting and forward-looking digital construction skills — built through real project work and ongoing study.</p>
+  </div>
+  <div class="skills-list fade-up" id="skillBars">
+    <div class="skill-bar-item">
+      <div class="skill-bar-header"><span>AutoCAD 2D Drafting</span><span>Expert</span></div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="animation-delay:0s; width:100%;"></div></div>
+    </div>
+    <div class="skill-bar-item">
+      <div class="skill-bar-header"><span>Construction Drawing Sets</span><span>Advanced</span></div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="animation-delay:0.1s; width:90%;"></div></div>
+    </div>
+    <div class="skill-bar-item">
+      <div class="skill-bar-header"><span>Electrical Layout Drafting</span><span>Advanced</span></div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="animation-delay:0.2s; width:80%;"></div></div>
+    </div>
+    <div class="skill-bar-item">
+      <div class="skill-bar-header"><span>AutoCAD 3D Modeling</span><span>Intermediate</span></div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="animation-delay:0.3s; width:70%;"></div></div>
+    </div>
+    <div class="skill-bar-item">
+      <div class="skill-bar-header"><span>BIM / Revit</span><span>Developing</span></div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="animation-delay:0.4s; width:40%;"></div></div>
+    </div>
+    <div class="skill-bar-item">
+      <div class="skill-bar-header"><span>Sustainable Construction Tech</span><span>Studying</span></div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="animation-delay:0.5s; width:50%;"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's connect</div>
+  <h2 class="section-title">Open to<br>opportunities</h2>
+  <div class="contact-grid">
+    <div class="contact-intro fade-up">
+      <p>I am actively seeking internship opportunities in the construction industry — whether drafting, BIM, site work, design, or production. Based in Finland and available to start soon.</p>
+      <div class="contact-links">
+        <a href="mailto:priyanga.shymali@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉️</div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-val">priyanga.shymali@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+358449509724" class="contact-link">
+          <div class="contact-link-icon">📞</div>
+          <div>
+            <div class="contact-link-label">Phone</div>
+            <div class="contact-link-val">+358 44 950 9724</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/priyanga-jayasinghe-20600142/" target="_blank" class="contact-link">
+          <div class="contact-link-icon">💼</div>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-val">priyanga-jayasinghe</div>
+          </div>
+        </a>
+        <a href="https://www.facebook.com/dreamhomedesignsl" target="_blank" class="contact-link">
+          <div class="contact-link-icon">🏠</div>
+          <div>
+            <div class="contact-link-label">Portfolio — Facebook</div>
+            <div class="contact-link-val">Dream Home Designs</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="avail-card fade-up">
+      <div class="avail-title">Currently available for internships</div>
+      <p class="avail-desc">Open to joining teams working in any aspect of the construction pipeline, especially where technical drawing, digital tools, or sustainable building methods are involved.</p>
+      <div class="avail-areas">
+        <span class="avail-pill">Drafting</span>
+        <span class="avail-pill">Design</span>
+        <span class="avail-pill">BIM</span>
+        <span class="avail-pill">Site Work</span>
+        <span class="avail-pill">Production</span>
+        <span class="avail-pill">Sustainable Construction</span>
+        <span class="avail-pill">Electrical Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 Priyanga Jayasinghe · Civil Engineering Technician · Finland
+</footer>
+
+<script>
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Skill bar animation on scroll
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-bar-fill').forEach(b => b.classList.add('animate'));
+      }
+    });
+  }, { threshold: 0.3 });
+  const skillSection = document.getElementById('skillBars');
+  if (skillSection) barObserver.observe(skillSection);
+</script>
+</body>
+</html>
